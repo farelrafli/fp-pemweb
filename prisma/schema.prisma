@@ -1,0 +1,12 @@
+// Contoh tambahan pada schema.prisma (atau file model yang relevan)
+// Sesuaikan dengan struktur project BE Anda, biasanya disimpan sebagai JSON/String di kolom 'content'
+model PairNoPairGame {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  // Menggunakan Json untuk menyimpan struktur PairNoPairContent
+  content     Json     
+  creator     User     @relation(fields: [creatorId], references: [id])
+  creatorId   String
+  // ... field standar lainnya seperti createdAt, updatedAt, playCount
+}
